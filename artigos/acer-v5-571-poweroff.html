@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+```
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" type="image/png" href="../img/favicon/favicon.png">
+
+<title>Acer Aspire V5-571: resolvendo um problema antigo de shutdown com auxílio da IA</title>
+
+<meta name="description"
+    content="Relato da investigação de um problema de shutdown no Acer Aspire V5-571, com auxílio de inteligência artificial.">
+
+<link rel="stylesheet" href="../css/style-vintage.css">
+```
+
+</head>
+
+<body>
+
+```
+<header>
+
+    <h1>Acer Aspire V5-571</h1>
+
+    <p>
+        Resolvendo um problema antigo de shutdown com auxílio da IA
+    </p>
+
+    <nav>
+        <a href="../index.html">INÍCIO</a> |
+        <a href="../projetos/index.html">PROJETOS</a> |
+        <a href="index.html">ARTIGOS</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <article>
+
+        <h2>Aquele momento que você dá shutdown ele volta a ligar</h2>
+
+        <p>
+            Este é o relato da investigação de um problema antigo em um
+            Acer Aspire V5-571 rodando Linux.
+        </p>
+
+        <p>
+            O sintoma era bastante curioso: ao executar o desligamento,
+            o sistema operacional aparentemente fazia tudo corretamente.
+            Os serviços eram encerrados, o processo de shutdown chegava
+            ao fim e aparecia a mensagem:
+        </p>
+
+        <pre><code>Finished System Power Off</code></pre>
+
+        <p>
+            Só que, em vez de permanecer desligado, o notebook simplesmente
+            <strong>reiniciava</strong>.
+        </p>
+
+        <p>
+            Ou seja: o Linux dizia "acabou", mas o Acer respondia
+            "beleza, vamos ligar de novo". 😄
+        </p>
+
+        <p>
+            A investigação foi realizada com auxílio de ferramentas de
+            inteligência artificial, utilizadas principalmente para
+            organizar hipóteses, interpretar resultados e estruturar
+            a documentação do processo.
+        </p>
+
+        <p>
+            Os testes, alterações e validações foram realizados
+            diretamente no equipamento.
+        </p>
+
+
+        <h2>O problema</h2>
+
+        <p>
+            O comando utilizado para testar o desligamento era:
+        </p>
+
+        <pre><code>sudo poweroff</code></pre>
+
+        <p>
+            O sistema iniciava normalmente o processo de desligamento.
+        </p>
+
+        <p>
+            Nada indicava um travamento evidente do Linux. Pelo contrário:
+            a sequência de shutdown chegava ao seu final.
+        </p>
+
+        <p>
+            Mesmo assim, o equipamento não permanecia desligado.
+        </p>
+
+        <p>
+            Em vez disso:
+        </p>
+
+        <pre><code>poweroff → reinício</code></pre>
+
+        <p>
+            Quando o comportamento é esse, uma das primeiras suspeitas é
+            que exista algum problema relacionado à forma como o kernel
+            está solicitando o desligamento ao firmware da máquina.
+        </p>
+
+        <p>
+            Então começou a investigação.
+        </p>
+
+
+        <h2>Primeiras hipóteses</h2>
+
+        <p>
+            A primeira rodada de testes envolveu algumas possibilidades
+            relacionadas a problemas de reboot e ACPI em máquinas antigas.
+        </p>
+
+        <p>
+            Foram consideradas, entre outras coisas, opções de kernel
+            relacionadas ao mecanismo de reboot, como:
+        </p>
+
+        <pre><code>reboot=kbd
+
+reboot=acpi</code></pre>
+
+        <p>
+            A ideia era verificar se o problema estava relacionado à
+            maneira como o kernel estava conversando com o firmware
+            para realizar a transição de desligamento.
+        </p>
+
+        <p>
+            Foram realizados testes com essas possibilidades, mas o
+            comportamento permaneceu.
+        </p>
+
+        <p>
+            O notebook continuava reiniciando.
+        </p>
+
+        <p>
+            Isso já eliminava algumas hipóteses e indicava que talvez
+            o problema estivesse acontecendo em uma etapa mais específica
+            do processo.
+        </p>
+
+
+	<h2>Uma pista: gerenciamento de energia USB</h2>
+
+	<p>
+	    Até aqui, as hipóteses relacionadas ao mecanismo de reboot e ACPI
+	    não tinham produzido resultado.
+	</p>
+
+	<p>
+	    Durante a investigação, uma discussão no fórum do Linux Mint chamou
+	    atenção justamente por envolver problemas de desligamento e
+	    gerenciamento de energia em máquinas Linux.
+	</p>
+
+	<p>
+	    Foi uma daquelas situações em que você está procurando uma coisa,
+	    encontra uma discussão aparentemente específica demais e pensa:
+	    <em>"hmm... isso aqui vale um teste."</em>
+	</p>
+
+	<p>
+	    A discussão não apresentava uma solução pronta para este
+	    Acer Aspire V5-571. Ela serviu como <strong>faísca para uma hipótese</strong>:
+	    talvez o gerenciamento de energia dos dispositivos USB estivesse
+	    participando do problema.
+	</p>
+
+	<p>
+	    A partir daí, passamos a investigar como o Linux estava gerenciando
+	    a energia dos dispositivos USB durante a transição para o desligamento.
+	</p>
+
+	<p>
+	    No Linux, dispositivos USB possuem controles relacionados ao
+	    gerenciamento de energia. Um deles pode ser consultado através de:
+	</p>
+
+	<pre><code>cat /sys/bus/usb/devices/*/power/control</code></pre>
+
+	<p>
+	    Em determinadas situações, esses dispositivos podem estar
+	    utilizando o estado:
+	</p>
+
+	<pre><code>auto</code></pre>
+
+	<p>
+	    Esse mecanismo normalmente é desejável, pois permite que dispositivos
+	    entrem em estados de economia de energia quando não estão sendo
+	    utilizados.
+	</p>
+
+	<p>
+	    Mas estávamos investigando justamente uma máquina antiga apresentando
+	    um comportamento anormal durante o desligamento.
+	</p>
+
+	<p>
+	    Então veio um teste simples.
+	</p>
+
+	<p>
+	    <strong>Referência que serviu como ponto de partida:</strong>
+	    <a href="https://forums.linuxmint.com/viewtopic.php?p=2796500&amp;sid=8f08c39a53750c6b334e9471a8558587#p2796500"
+	       target="_blank"
+	       rel="noopener noreferrer">
+		Linux Mint Forums — discussão sobre o problema
+	    </a>
+	</p>
+
+
+        <h2>O teste</h2>
+
+        <p>
+            A ideia foi forçar os dispositivos USB para o estado:
+        </p>
+
+        <pre><code>on</code></pre>
+
+        <p>
+            O teste poderia ser feito com:
+        </p>
+
+        <pre><code>for ctl in /sys/bus/usb/devices/*/power/control
+
+
+do
+[ -w "$ctl" ] && echo on > "$ctl"
+done</code></pre>
+
+
+        <p>
+            Depois disso, o comando de desligamento foi executado novamente:
+        </p>
+
+        <pre><code>sudo poweroff</code></pre>
+
+        <p>
+            E dessa vez aconteceu algo diferente.
+        </p>
+
+        <p>
+            <strong>O notebook desligou.</strong>
+        </p>
+
+        <p>
+            Não reiniciou.
+        </p>
+
+        <p>
+            Não voltou para a tela de login.
+        </p>
+
+        <p>
+            Não ressuscitou misteriosamente.
+        </p>
+
+        <p>
+            Simplesmente desligou.
+        </p>
+
+        <p>
+            Nesse ponto, tínhamos uma pista concreta.
+        </p>
+
+        <p>
+            Os testes apontavam para o gerenciamento de energia dos
+            dispositivos USB durante a transição para o desligamento
+            como parte do problema.
+        </p>
+
+
+        <h2>Transformando o teste em solução</h2>
+
+        <p>
+            O problema do teste anterior é que ele precisava ser executado
+            manualmente.
+        </p>
+
+        <p>
+            A ideia então passou a ser executar o mesmo procedimento
+            automaticamente, imediatamente antes do desligamento.
+        </p>
+
+        <p>
+            O systemd possui um diretório específico para scripts
+            executados durante essa etapa:
+        </p>
+
+        <pre><code>/usr/lib/systemd/system-shutdown/</code></pre>
+
+        <p>
+            Foi criado então o arquivo:
+        </p>
+
+        <pre><code>/usr/lib/systemd/system-shutdown/acer-powerfix</code></pre>
+
+        <p>
+            Com o seguinte conteúdo:
+        </p>
+
+        <pre><code>#!/bin/sh
+
+
+#
+
+# Acer Aspire V5-571
+
+#
+
+# Workaround para bug de desligamento.
+
+#
+
+# Antes do desligamento, força todos os dispositivos USB
+
+# para o estado "on", evitando o comportamento de reboot
+
+# observado neste equipamento.
+
+#
+
+for ctl in /sys/bus/usb/devices/*/power/control
+do
+[ -w "$ctl" ] && echo on > "$ctl"
+done
+
+exit 0</code></pre>
+
+
+        <h2>Instalação</h2>
+
+        <p>
+            Para reproduzir a solução no equipamento:
+        </p>
+
+        <pre><code>sudo nano /usr/lib/systemd/system-shutdown/acer-powerfix</code></pre>
+
+        <p>
+            Depois de inserir o script e salvar o arquivo:
+        </p>
+
+        <pre><code>sudo chmod +x /usr/lib/systemd/system-shutdown/acer-powerfix</code></pre>
+
+        <p>
+            O teste pode então ser realizado com:
+        </p>
+
+        <pre><code>sudo poweroff</code></pre>
+
+
+        <h2>E o GRUB?</h2>
+
+        <p>
+            Durante a investigação também foi considerada a possibilidade
+            de resolver o problema através de parâmetros passados ao
+            kernel pelo GRUB.
+        </p>
+
+        <p>
+            A configuração chegou a ser investigada e alterada durante
+            os testes.
+        </p>
+
+        <p>
+            Como essas opções não resolveram o problema, a configuração
+            do GRUB foi posteriormente devolvida para uma configuração
+            mais simples:
+        </p>
+
+        <pre><code>GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+
+
+GRUB_CMDLINE_LINUX=""</code></pre>
+
+
+        <p>
+            Após a alteração:
+        </p>
+
+        <pre><code>sudo update-grub</code></pre>
+
+        <p>
+            A solução efetiva acabou sendo o workaround relacionado ao
+            gerenciamento de energia USB.
+        </p>
+
+
+        <h2>Resultado</h2>
+
+        <p>
+            Depois da implementação do script, o comportamento esperado
+            passou a ocorrer:
+        </p>
+
+        <pre><code>sudo poweroff
+↓
+shutdown do sistema
+↓
+Finished System Power Off
+↓
+notebook desligado</code></pre>
+
+        <p>
+            Em vez de:
+        </p>
+
+        <pre><code>sudo poweroff
+↓
+shutdown do sistema
+↓
+Finished System Power Off
+↓
+REBOOT</code></pre>
+
+
+        <p>
+            O objetivo aqui não foi "consertar" o firmware do Acer.
+        </p>
+
+        <p>
+            O workaround simplesmente atua antes do desligamento para
+            evitar a condição que estava provocando o comportamento
+            observado.
+        </p>
+
+
+        <h2>Conclusão</h2>
+
+        <p>
+            Esse foi um daqueles problemas que parecem simples até o
+            momento em que você começa a investigar.
+        </p>
+
+        <p>
+            O sistema operacional estava aparentemente completando o
+            processo de desligamento. As primeiras hipóteses relacionadas
+            ao mecanismo de reboot não resolveram. A investigação então
+            foi caminhando para o gerenciamento de energia e, nesse ponto,
+            um teste relativamente simples produziu uma diferença concreta
+            no comportamento da máquina.
+        </p>
+
+        <p>
+            A partir desse teste foi possível transformar o procedimento
+            em um pequeno script executado automaticamente pelo systemd.
+        </p>
+
+        <p>
+            Não afirmo que esse seja o único caminho possível para resolver
+            o problema, nem que todo Acer Aspire V5-571 apresente
+            exatamente o mesmo comportamento.
+        </p>
+
+        <p>
+            Mas neste equipamento, o resultado foi reproduzível:
+            <strong>forçar os dispositivos USB para
+            <code>power/control = on</code> antes do desligamento fez o
+            notebook desligar em vez de reiniciar.</strong>
+        </p>
+
+        <p>
+            E talvez essa seja a parte mais interessante desse tipo de
+            problema: às vezes a solução não aparece como uma grande
+            descoberta.
+        </p>
+
+        <p>
+            Às vezes ela aparece quando você muda uma única coisa e pensa:
+        </p>
+
+        <blockquote>
+            "Espera... dessa vez ele desligou."
+        </blockquote>
+
+        <p>
+            Foi daí que saiu a solução.
+        </p>
+
+
+        <h2>Ferramentas e ambiente</h2>
+
+        <p>
+            A investigação foi feita utilizando um equipamento que já
+            estava longe de ser novo, mas que continua firme na bancada.
+        </p>
+
+        <h3>Hardware</h3>
+
+        <ul>
+            <li>Acer Aspire V5-571</li>
+            <li>Notebook utilizado durante a investigação</li>
+        </ul>
+
+        <h3>Sistema</h3>
+
+        <ul>
+            <li>Xubuntu 22.04.5 LTS</li>
+            <li>Kernel Linux 6.8.x</li>
+            <li>systemd</li>
+            <li>GRUB</li>
+        </ul>
+
+        <h3>Ferramentas</h3>
+
+        <ul>
+            <li>Terminal</li>
+            <li><code>systemctl</code></li>
+            <li><code>poweroff</code></li>
+            <li>acesso ao sistema de arquivos <code>/sys</code></li>
+            <li>editor <code>nano</code></li>
+            <li>shell script</li>
+            <li>documentação e pesquisa na internet</li>
+            <li>inteligência artificial</li>
+        </ul>
+
+        <h3>Uma observação sobre o uso de IA</h3>
+
+        <p>
+            A IA não executou os testes nem teve acesso direto ao equipamento.
+        </p>
+
+        <p>
+            Ela foi utilizada como uma espécie de
+            <strong>parceiro de investigação</strong>: ajudando a organizar
+            hipóteses, interpretar saídas do sistema, sugerir caminhos
+            de diagnóstico e, posteriormente, estruturar a documentação.
+        </p>
+
+        <p>
+            Os comandos foram executados no equipamento e os resultados
+            foram observados e validados durante a investigação.
+        </p>
+
+        <p>
+            A solução apresentada neste artigo é, portanto, resultado
+            da combinação entre investigação prática e assistência por IA.
+        </p>
+
+    </article>
+
+</main>
+
+<footer>
+
+    <p>
+        Pedro Mariz • Laboratório aberto
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>
