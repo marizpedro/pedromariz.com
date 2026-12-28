@@ -10,8 +10,7 @@
 
     <title>Artigos • Pedro Mariz</title>
 
-    <meta name="description"
-        content="Artigos, relatos técnicos e experiências do laboratório Pedro Mariz.">
+    <meta name="description" content="Artigos, relatos técnicos e experiências do laboratório Pedro Mariz.">
 
     <link rel="stylesheet" href="../css/style-vintage.css">
 
@@ -21,51 +20,76 @@
 
     <header>
 
-        <h1>Artigos</h1>
+        <div class="header-inner">
 
-        <p>
-            Relatos, experimentos e investigações técnicas
-        </p>
+            <div class="site-identity">
 
-        <nav>
-            <a href="../index.html">INÍCIO</a> |
-            <a href="../projetos/index.html">PROJETOS</a> |
-            <a href="index.html">ARTIGOS</a>
-        </nav>
+                <img class="site-avatar" src="../img/perfil/pedro-mariz.webp" alt="Pedro Mariz em seu laboratório"
+                    width="480" height="480">
+
+                <div>
+                    <p class="site-name">Pedro Mariz</p>
+                    <p>Eletrônica · Tecnologia · Música</p>
+                </div>
+
+            </div>
+
+            <nav aria-label="Navegação principal">
+                <a href="../index.html">INÍCIO</a>
+                <a href="../projetos/index.html">PROJETOS</a>
+                <a href="index.html" aria-current="page">ARTIGOS</a>
+            </nav>
+
+        </div>
 
     </header>
 
     <main>
 
-        <section>
+        <h1>Artigos</h1>
 
-            <h2>Artigos</h2>
+        <p>
+            Aqui ficam registrados experimentos, problemas,
+            investigações e soluções encontradas ao longo do caminho.
+        </p>
 
-            <p>
-                Aqui ficam registrados experimentos, problemas,
-                investigações e soluções encontradas ao longo do caminho.
-            </p>
+        <hr class="section-divider">
 
-            <article>
+        <div class="project-catalog">
 
-                <h3>
-                    Acer Aspire V5-571: quando o poweroff vira reboot
-                </h3>
+            <article class="project-card">
 
-                <p>
-                    Investigação de um problema de desligamento no Linux,
-                    onde o notebook reiniciava ao invés de desligar.
-                </p>
+                <a href="acer-v5-571-poweroff.html">
+                    <img src="img/acer-v5-571/acer-v5-571-bancada.webp"
+                        alt="Acer Aspire V5-571 executando Linux na bancada de eletrônica." width="1280" height="960">
+                </a>
 
-                <p>
+                <div class="project-card-content">
+
+                    <p class="project-card-meta">
+                        2026 · Linux
+                    </p>
+
+                    <h2>
+                        <a href="acer-v5-571-poweroff.html">
+                            Acer Aspire V5-571
+                        </a>
+                    </h2>
+
+                    <p>
+                        Investigação de um problema de desligamento no Linux,
+                        onde o notebook reiniciava em vez de desligar.
+                    </p>
+
                     <a href="acer-v5-571-poweroff.html">
                         Ler artigo →
                     </a>
-                </p>
+
+                </div>
 
             </article>
 
-        </section>
+        </div>
 
     </main>
 

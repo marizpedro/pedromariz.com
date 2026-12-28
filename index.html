@@ -2,19 +2,19 @@
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pedro Mariz — Eletrônica, Tecnologia e Música</title>
+
+    <meta name="description"
+        content="Acervo pessoal de Pedro Mariz. Projetos de eletrônica, áudio, computação, música e experimentação técnica.">
+
     <link rel="icon" type="image/png" href="img/favicon/favicon.png">
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-    <title>Pedro Mariz</title>
-
-    <meta name="description"
-        content="Laboratório aberto de eletrônica, áudio, Arduino, sistemas embarcados e projetos DIY.">
 
     <link rel="stylesheet" href="css/style-vintage.css">
 
@@ -24,53 +24,160 @@
 
     <header>
 
-        <h1>Pedro Mariz</h1>
+        <div class="header-inner">
 
-        <p>
-            Engenharia • Eletrônica • Áudio • Sistemas Embarcados
-        </p>
+            <div class="site-identity">
 
-	    <nav>
-    		<a href="index.html">INÍCIO</a> |
-    		<a href="projetos/index.html">PROJETOS</a> |
-    		<a href="artigos/index.html">ARTIGOS</a>
-	   </nav>
+                <img class="site-avatar" src="img/perfil/pedro-mariz.webp" alt="Pedro Mariz em seu laboratório"
+                    width="480" height="480">
+
+                <div>
+                    <h1>Pedro Mariz</h1>
+                    <p>Eletrônica · Tecnologia · Música</p>
+                </div>
+
+            </div>
+
+            <nav aria-label="Navegação principal">
+                <a href="index.html" aria-current="page">INÍCIO</a>
+                <a href="projetos/index.html">PROJETOS</a>
+                <a href="artigos/index.html">ARTIGOS</a>
+            </nav>
+
+        </div>
 
     </header>
-    
-   <main>
+    <main>
 
-    <section>
-
-            <h2>Compreender antes de Construir</h2>
+        <section class="home-intro">
 
             <p>
-
-                Estou retomando a construção de um espaço para compartilhar conhecimento,
-                projetos, experimentos e experiências em eletrônica,
-                Arduino, áudio e tecnologia.
-
+                Este site reúne registros de projetos, processos e experiências dos últimos 20 anos. Por aqui, vou
+                contar histórias de equipamentos, velhos amigos, muita tralharada e também documentar coisas que ainda
+                estou aprendendo.
             </p>
 
             <p>
-
-                Em breve estarão disponíveis artigos técnicos,
-                projetos completos, documentação e conteúdos
-                desenvolvidos ao longo da minha jornada.
-
+                Como as redes sociais se tornaram um sanduíche de propaganda dos algoritmos, resolvi construir meu
+                próprio espaço, até por uma questão de higiene mental.
             </p>
+
+            <p>
+               <strong>Compreender antes de construir.</strong>
+            </p>
+
+            <p>
+                Esta é a filosofia que permeia os artigos e projetos deste site. Nem sempre é o caminho mais curto, mas
+                acredito que compensa a longo prazo. O conhecimento é a academia do cérebro: é preciso suar um pouco
+                para mantê-lo saudável.
+            </p>
+
+            <p>
+                E sim, utilizo ferramentas de inteligência artificial para organizar ideias, estruturar textos,
+                desenvolver e revisar códigos. Fazem parte da realidade atual e não vejo motivo para fugir delas. O
+                importante é não abrir mão de compreender aquilo que estamos fazendo.
+            </p>
+
+            <p>
+                Se algo aqui lhe for útil, faça bom uso. Críticas e sugestões são sempre bem-vindas.
+            </p>
+
 
         </section>
-        
+
+        <h2>Do acervo</h2>
+
+        <div class="project-catalog">
+
+            <article class="project-card">
+
+                <a href="projetos/cremelin-muff/">
+                    <img src="projetos/cremelin-muff/img/cremelin-muff-final.webp"
+                        alt="Pedal Cremelin Muff construído artesanalmente" width="1600" height="900">
+                </a>
+
+                <div class="project-card-content">
+
+                    <p class="project-card-meta">
+                        2018 · Eletrônica de áudio
+                    </p>
+
+                    <h2>
+                        <a href="projetos/cremelin-muff/">
+                            Cremelin Muff
+                        </a>
+                    </h2>
+
+                    <p>
+                        Um fuzz à moda russa para contrabaixo,
+                        com clipping selecionável e acabamento
+                        artístico artesanal.
+                    </p>
+
+                    <a href="projetos/cremelin-muff/">
+                        Explorar projeto →
+                    </a>
+
+                </div>
+
+            </article>
+
+            <article class="project-card">
+
+                <a href="artigos/acer-v5-571-poweroff.html">
+                    <img src="artigos/img/acer-v5-571/acer-v5-571-bancada.webp"
+                        alt="Acer Aspire V5-571 executando Linux na bancada de eletrônica." width="1280" height="960">
+                </a>
+
+                <div class="project-card-content">
+
+                    <p class="project-card-meta">
+                        2026 · Linux
+                    </p>
+
+                    <h2>
+                        <a href="artigos/acer-v5-571-poweroff.html">
+                            Acer Aspire V5-571
+                        </a>
+                    </h2>
+
+                    <p>
+                        Investigação e solução de um problema
+                        de desligamento no Linux.
+                    </p>
+
+                    <a href="artigos/acer-v5-571-poweroff.html">
+                        Ler artigo →
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <hr class="section-divider">
+
+        <section>
+
+            <h2>Áreas de interesse</h2>
+
+            <ul>
+                <li>Eletrônica analógica e digital</li>
+                <li>Áudio e instrumentação musical</li>
+                <li>Sistemas embarcados e automação</li>
+                <li>Linux e desenvolvimento de software</li>
+                <li>Música e experimentação sonora</li>
+            </ul>
+
+        </section>
 
     </main>
 
     <footer>
 
         <p>
-
-            Primeira versão • Julho de 2026
-
+            Pedro Mariz · Acervo pessoal e laboratório aberto
         </p>
 
     </footer>
