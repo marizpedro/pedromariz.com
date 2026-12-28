@@ -210,3 +210,72 @@ footer {
     padding: 20px;
 
 }
+
+/* =======================
+   Catálogo de projetos
+======================= */
+
+.project-catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 24px;
+}
+
+.project-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.project-card:hover {
+    border-color: var(--accent);
+}
+
+.project-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.project-card-content {
+    padding: 20px;
+}
+
+.project-card h2 {
+    margin: 10px 0;
+    border: none;
+    padding: 0;
+}
+
+.project-card-meta {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.project-card a {
+    color: var(--accent-light);
+    text-decoration: none;
+}
+
+.project-card a:hover {
+    text-decoration: underline;
+}
+
+.project-card a:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 4px;
+}
+
+/* =======================
+   Divisores
+======================= */
+
+.section-divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+}

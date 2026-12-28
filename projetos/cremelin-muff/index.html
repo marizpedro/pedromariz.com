@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cremelin Muff (2018) — Pedro Mariz</title>
+
+    <meta name="description"
+        content="Construção artesanal de um pedal fuzz para contrabaixo, baseado no Black Russian Big Muff, com seletor de clipping em três posições.">
+
+    <link rel="icon" type="image/png" href="../../img/favicon/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/style-vintage.css">
+
+    <style>
+        .site-name {
+            color: var(--accent);
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .project-meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .project-article a {
+            color: var(--accent-light);
+        }
+
+        .project-article figure {
+            margin: 24px 0;
+        }
+
+        .project-article img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        .project-article figcaption {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 20px;
+        }
+
+        .image-grid figure {
+            margin: 12px 0;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <p class="site-name">Pedro Mariz</p>
+
+        <p>Compreender antes de Construir</p>
+
+        <nav aria-label="Navegação principal">
+            <a href="../../index.html">INÍCIO</a> |
+            <a href="../index.html">PROJETOS</a> |
+            <a href="../../artigos/index.html">ARTIGOS</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <article class="project-article">
+
+            <p class="project-meta">
+                Eletrônica analógica · Áudio · Pedais de efeito
+            </p>
+
+            <h1>Cremelin Muff (2018) — Um fuzz à moda Russa para contrabaixo</h1>
+
+            <p class="project-meta">
+                Pedro Mariz · Publicado em
+                <time datetime="2026-12-28">28 de dezembro de 2026</time>
+            </p>
+
+            <figure>
+                <img src="img/cremelin-muff-final.webp"
+                    alt="Pedal Cremelin Muff concluído, com caixa preta e ilustração pintada à mão." width="1600"
+                    height="900">
+                <figcaption>
+                    Cremelin Muff, concluído em janeiro de 2018.
+                </figcaption>
+            </figure>
+
+            <h2>A origem do projeto</h2>
+
+            <p>
+                O Cremelin Muff surgiu de uma encomenda do baixista
+                <a href="https://www.instagram.com/murilomacari/" target="_blank" rel="noopener noreferrer">Murilo
+                    Macari</a>, um dos primeiros clientes da fase em
+                que comecei a realizar trabalhos independentes de
+                manutenção e construção de equipamentos musicais
+                em Curitiba.
+            </p>
+
+            <p>
+                Após um trabalho de recuperação de um amplificador
+                Hartke, Murilo me encomendou um pedal de fuzz baseado
+                no Big Muff russo. A proposta era preservar as
+                características sonoras do circuito clássico,
+                acrescentando algumas possibilidades de exploração
+                tímbrica.
+            </p>
+
+            <h2>O circuito</h2>
+
+            <p>
+                Utilizei como referência a versão Black Russian do
+                Electro-Harmonix Big Muff Pi, um circuito analógico
+                constituído por quatro estágios de amplificação
+                transistorizados, dois estágios de clipping e um
+                controle passivo de tonalidade.
+            </p>
+
+            <p>
+                A implementação seguiu os valores característicos
+                da versão russa, incluindo os resistores de emissor
+                de 390 Ω e os capacitores de realimentação de 470 pF
+                nos primeiros estágios.
+            </p>
+
+            <p>
+                A principal modificação foi a inclusão de uma chave
+                seletora de três posições no primeiro estágio de
+                clipping, correspondente ao transistor Q3 na
+                nomenclatura dos esquemáticos de Kit Rae.
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Silício (Si):</strong>
+                    maior amplitude de saída em relação ao germânio
+                    e sonoridade mais agressiva.
+                </li>
+                <li>
+                    <strong>Germânio (Ge):</strong>
+                    menor amplitude de saída e uma distorção
+                    menos áspera.
+                </li>
+                <li>
+                    <strong>Sem diodos (OFF):</strong>
+                    desconexão do ramo de clipping por diodos desse
+                    estágio, permitindo maior excursão do sinal até
+                    os limites do próprio transistor.
+                </li>
+            </ul>
+
+            <p>
+                Na minha experiência, a configuração sem diodos
+                proporcionava um som menos comprimido, valorizando
+                a dinâmica e conferindo um caráter mais aberto à
+                distorção. Particularmente interessante para o
+                contrabaixo era o aumento perceptível dos graves:
+                o baixo ficava gordo.
+            </p>
+
+            <p>
+                Esta última possibilidade foi inspirada na topologia
+                do Colorsound Supa Tone Bender, derivada do Big Muff
+                e caracterizada pela ausência dos diodos no primeiro
+                estágio de clipping.
+            </p>
+
+            <h2>Prototipagem e testes</h2>
+
+            <figure>
+                <img src="img/cremelin-muff-bancada.webp"
+                    alt="Bancada de eletrônica com protoboard, multímetro e osciloscópio." width="1600" height="900"
+                    loading="lazy">
+                <figcaption>
+                    Bancada de desenvolvimento, em 6 de janeiro de 2018.
+                </figcaption>
+            </figure>
+
+            <p>
+                O desenvolvimento começou em protoboard, permitindo
+                investigar o comportamento do circuito antes da
+                montagem definitiva.
+            </p>
+
+            <div class="image-grid">
+
+                <figure>
+                    <img src="img/cremelin-muff-protoboard.webp"
+                        alt="Circuito experimental montado em protoboard com componentes discretos." width="1600"
+                        height="900" loading="lazy">
+                    <figcaption>
+                        Protótipo do circuito.
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="img/cremelin-muff-osciloscopio.webp"
+                        alt="Tela do osciloscópio mostrando duas formas de onda durante os testes." width="1600"
+                        height="900" loading="lazy">
+                    <figcaption>
+                        Análise do sinal com o osciloscópio.
+                    </figcaption>
+                </figure>
+
+            </div>
+
+            <p>
+                Utilizei um osciloscópio digital Agilent para
+                observar as formas de onda e analisar a influência
+                do controle de tonalidade sobre o sinal distorcido.
+                Os registros mostram testes realizados com um sinal
+                de aproximadamente 1 kHz.
+            </p>
+
+            <h2>Construção artesanal</h2>
+
+            <p>
+                O circuito definitivo foi montado em uma placa
+                perfurada universal.
+            </p>
+
+            <figure>
+                <img src="img/cremelin-muff-placa-montada.webp"
+                    alt="Placa perfurada com transistores, resistores, capacitores e diodos montados." width="1600"
+                    height="900" loading="lazy">
+                <figcaption>
+                    Circuito montado em placa perfurada.
+                    8 de janeiro de 2018.
+                </figcaption>
+            </figure>
+
+            <p>
+                Na época, eu costumava planejar a distribuição
+                dos componentes manualmente, sobre uma representação
+                ampliada da placa desenhada em papel. As conexões
+                eram realizadas diretamente na face inferior,
+                por meio de soldagem e interligações.
+            </p>
+
+            <p>
+                A caixa utilizada foi um gabinete de alumínio
+                Hammond, adquirido na Mult Comercial, em São Paulo.
+            </p>
+
+            <h2>Identidade visual</h2>
+
+            <p>
+                A origem russa do circuito inspirou também a
+                aparência do pedal. Com a colaboração da Chris,
+                desenvolvemos uma ilustração inspirada na arquitetura
+                de Moscou, transferida para a caixa e pintada
+                manualmente com tinta acrílica.
+            </p>
+
+            <div class="image-grid">
+
+                <figure>
+                    <img src="img/cremelin-muff-pintura.webp"
+                        alt="Chris preparando as tintas utilizadas na pintura artesanal do pedal." width="1600"
+                        height="900" loading="lazy">
+                    <figcaption>
+                        Preparação das cores e pintura artesanal.
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="img/cremelin-muff-ilustracao.webp"
+                        alt="Caixa pintada ao lado do desenho em papel utilizado como referência." width="1600"
+                        height="900" loading="lazy">
+                    <figcaption>
+                        Do desenho em papel à caixa do pedal.
+                    </figcaption>
+                </figure>
+
+            </div>
+
+            <p>
+                Essa combinação entre eletrônica e pintura artesanal
+                resultou em uma peça única, batizada de Cremelin Muff.
+            </p>
+
+            <h2>Montagem final</h2>
+
+            <figure>
+                <img src="img/cremelin-muff-componentes.webp"
+                    alt="Caixa do pedal e componentes organizados sobre a bancada antes da montagem." width="1600"
+                    height="900" loading="lazy">
+                <figcaption>
+                    Preparação dos componentes para montagem.
+                </figcaption>
+            </figure>
+
+            <div class="image-grid">
+
+                <figure>
+                    <img src="img/cremelin-muff-montagem.webp"
+                        alt="Pedro Mariz realizando a montagem do pedal na bancada." width="1600" height="900"
+                        loading="lazy">
+                    <figcaption>
+                        Integração do circuito à caixa.
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="img/cremelin-muff-soldagem.webp"
+                        alt="Soldagem das conexões na face inferior da placa perfurada." width="900" height="1600"
+                        loading="lazy">
+                    <figcaption>
+                        Detalhe das soldagens e conexões internas.
+                    </figcaption>
+                </figure>
+
+            </div>
+
+            <h2>Considerações sobre a aplicação musical</h2>
+
+            <p>
+                Embora ainda aprecie bastante essa topologia, hoje
+                eu não recomendaria necessariamente utilizar esse
+                pedal puro no contrabaixo.
+            </p>
+
+            <p>
+                Na minha percepção, a distorção tende a mascarar
+                parte da sonoridade natural do instrumento e
+                enfatizar uma região dos graves que pode acabar
+                embolando o som.
+            </p>
+
+            <p>
+                Naturalmente, cada contexto musical e cada
+                preferência estética são particulares. Em
+                determinadas situações, essa sonoridade pode ser
+                justamente o efeito desejado.
+            </p>
+
+            <p>
+                Minha abordagem atual seria utilizar o Cremelin
+                Muff em uma cadeia paralela de sinal, injetando
+                apenas a quantidade necessária de fuzz para
+                preservar a sonoridade orgânica do instrumento.
+            </p>
+
+            <p>
+                Para a guitarra, entretanto, a situação é diferente.
+                O pedal pode engordar o som, acrescentar sustain e
+                proporcionar uma saturação bastante interessante,
+                mesmo sem a mistura com o sinal limpo.
+            </p>
+
+            <h2>Considerações retrospectivas</h2>
+
+            <p>
+                As fotografias originais documentam diferentes
+                etapas do trabalho, entre 6 e 18 de janeiro de 2018.
+            </p>
+
+            <p>
+                Revisitar esse projeto tantos anos depois é também
+                uma oportunidade de observar minha evolução. Hoje,
+                certamente adotaria outros critérios na seleção de
+                alguns componentes, especialmente dos potenciômetros,
+                além de utilizar ferramentas mais modernas de
+                projeto e documentação.
+            </p>
+
+            <p>
+                Ainda assim, o Cremelin Muff permanece como um
+                registro importante daquele período de experimentação,
+                aprendizado e desenvolvimento artesanal de
+                equipamentos de áudio.
+            </p>
+
+            <p>
+                O layout e o esquemático específicos da montagem
+                original não foram preservados. Este artigo foi
+                elaborado a partir dos registros fotográficos,
+                das referências técnicas da época e da minha
+                memória sobre o projeto.
+            </p>
+
+            <h2>Créditos</h2>
+
+            <ul>
+                <li>
+                    <strong>Desenvolvimento eletrônico e montagem:</strong>
+                    Pedro Mariz.
+                </li>
+                <li>
+                    <strong>Colaboração artística, pintura e registros fotográficos:</strong>
+                    <a href="https://www.instagram.com/chrissborelh/" target="_blank" rel="noopener noreferrer">Chris
+                        Sandra Borel</a>.
+                </li>
+            </ul>
+
+            <h2>Referências técnicas</h2>
+
+            <ul>
+                <li>
+                    Kit Rae —
+                    <a href="https://www.bigmuffpage.com/Big_Muff_Pi_versions_schematics_part3.html">
+                        Evolution of the Big Muff Circuit — Part 3
+                    </a>.
+                </li>
+                <li>
+                    Kit Rae —
+                    <a href="https://www.bigmuffpage.com/Big_Muff_Pi_versions_schematics_part1.html">
+                        Evolution of the Big Muff Circuit — Part 1
+                    </a>.
+                </li>
+            </ul>
+
+            <p>
+                <a href="../index.html">← Voltar aos projetos</a>
+            </p>
+
+        </article>
+
+    </main>
+
+    <footer>
+        <p>Pedro Mariz · Acervo pessoal</p>
+    </footer>
+
+</body>
+
+</html>
